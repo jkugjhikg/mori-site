@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MORI 森屿｜会呼吸的家</title>
+<meta name="description" content="MORI 森屿，把光、空气与声音调成你喜欢的温度。智能生活，应该发生在你注意不到的地方。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23f4efe6'/%3E%3Ccircle cx='32' cy='32' r='11' fill='%23ac5631'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-stage="0">
+
+<div class="grain" id="grain" aria-hidden="true"></div>
+<div class="vignette" id="vignette" aria-hidden="true"></div>
+<div class="cursor-watcher" id="cursor-watcher" aria-hidden="true"><span></span></div>
+
+<!-- ─────────────────────────  entry gate  ───────────────────────── -->
+<div class="gate" id="gate">
+  <div class="gate-inner">
+    <div class="gate-brand"><span class="gate-mark">◒</span> MORI <em>森屿</em></div>
+    <p class="gate-kicker">AN IMMERSIVE DEMO · 2026</p>
+    <h1>在进入之前</h1>
+    <p class="gate-lead">这是一段可以滚动的体验。<br>它从一间普通的客厅开始。</p>
+    <p class="gate-body">请戴上耳机，把音量调到舒适的位置。<br>有些声音，需要你安静下来才能听见。</p>
+    <p class="gate-warning">包含闪烁画面、突发巨响与惊悚内容。<br>光敏性癫痫患者请勿进入。</p>
+    <div class="gate-actions">
+      <button class="btn btn-dark" id="enter-sound">进入体验 <span>→</span></button>
+      <button class="btn btn-ghost" id="enter-mute">静音进入</button>
+    </div>
+    <p class="gate-small">建议使用桌面浏览器 · 体验约 3 分钟</p>
+  </div>
+</div>
+
+<div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+
+<!-- ─────────────────────────  header  ───────────────────────── -->
+<header class="site-header" id="site-header">
+  <div class="header-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark">◒</span>
+      <span class="brand-name">MORI</span>
+      <span class="brand-cn">森屿</span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="#features">光环境</a>
+      <a href="#spaces">空间</a>
+      <a href="#testimonials">住户故事</a>
+      <a href="#pricing">方案</a>
+    </nav>
+    <div class="header-right">
+      <span class="live"><i></i><span class="live-text">顾问在线</span></span>
+      <a class="btn btn-dark btn-small" href="#pricing">预约体验</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ─────────────────────────  hero  ───────────────────────── -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="rule"></span>SMART LIVING, SOFTLY</p>
+      <h1 class="hero-title"><span class="hero-line">让家，先你一步</span><br><span class="serif">懂你。</span></h1>
+      <p class="hero-sub">MORI 把光、空气与声音，调成你喜欢的温度。<br>你不需要操作任何东西。</p>
+      <div class="hero-actions">
+        <a class="btn btn-dark" href="#pricing">预约一次上门体验 <span>→</span></a>
+        <a class="link-quiet" href="#hall">观看 90 秒影片</a>
+      </div>
+      <div class="hero-meta">
+        <span>上海 · 杭州 · 成都</span>
+        <span>42 个设计事务所的选择</span>
+      </div>
+    </div>
+
+    <div class="hero-art">
+      <div class="art-frame">
+        <!-- room illustration -->
+        <svg class="room" viewBox="0 0 900 700" role="img" aria-label="暮色中的客厅">
+          <defs>
+            <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#8b9db2"/>
+              <stop offset=".46" stop-color="#e5b28a"/>
+              <stop offset="1" stop-color="#f4d3a7"/>
+            </linearGradient>
+            <linearGradient id="floorGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#b39372"/>
+              <stop offset="1" stop-color="#8b6d51"/>
+            </linearGradient>
+            <linearGradient id="wallGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#e9dfd0"/>
+              <stop offset="1" stop-color="#d9ccb9"/>
+            </linearGradient>
+            <radialGradient id="lampGlow" cx=".5" cy=".5" r=".5">
+              <stop offset="0" stop-color="#ffd9a0" stop-opacity=".95"/>
+              <stop offset=".45" stop-color="#f7bd72" stop-opacity=".42"/>
+              <stop offset="1" stop-color="#f7bd72" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="sunGlow" cx=".5" cy=".5" r=".5">
+              <stop offset="0" stop-color="#fff0c9" stop-opacity=".95"/>
+              <stop offset="1" stop-color="#fff0c9" stop-opacity="0"/>
+            </radialGradient>
+            <filter id="blur12"><feGaussianBlur stdDeviation="12"/></filter>
+            <filter id="blur24"><feGaussianBlur stdDeviation="24"/></filter>
+            <filter id="grainF">
+              <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="3"/>
+              <feColorMatrix type="saturate" values="0"/>
+            </filter>
+          </defs>
+
+          <rect width="900" height="700" fill="url(#wallGrad)"/>
+          <rect y="505" width="900" height="195" fill="url(#floorGrad)"/>
+          <path d="M0 505H900" stroke="#6f5943" stroke-opacity=".25"/>
+          <g stroke="#6f5943" stroke-opacity=".12">
+            <path d="M-80 700L380 505M180 700L470 505M440 700L560 505M700 700L650 505M960 700L740 505"/>
+            <path d="M0 560H900M0 625H900M0 680H900" stroke-width="1"/>
+          </g>
+
+          <!-- window -->
+          <g class="window">
+            <rect x="520" y="64" width="307" height="330" rx="2" fill="#4d4338"/>
+            <rect x="532" y="76" width="283" height="306" rx="1" fill="url(#skyGrad)"/>
+            <g class="window-sky">
+              <circle cx="690" cy="244" r="92" fill="url(#sunGlow)" opacity=".8"/>
+              <circle cx="690" cy="244" r="34" fill="#ffe9bd" opacity=".95"/>
+              <path d="M532 330C600 300 640 318 690 300C740 282 780 292 815 278V382H532Z" fill="#8e7f72" opacity=".55"/>
+              <path d="M532 350C590 330 636 346 684 334C736 320 780 336 815 326V382H532Z" fill="#63584f" opacity=".7"/>
+              <path d="M532 370C588 354 630 366 680 356C732 346 782 362 815 352V382H532Z" fill="#4b433d" opacity=".65"/>
+            </g>
+            <g class="window-eyes" aria-hidden="true">
+              <circle cx="655" cy="228" r="4" fill="#ff3b2f"/>
+              <circle cx="718" cy="232" r="4" fill="#ff3b2f"/>
+              <circle cx="655" cy="228" r="12" fill="#ff3b2f" opacity=".12"/>
+              <circle cx="718" cy="232" r="12" fill="#ff3b2f" opacity=".12"/>
+            </g>
+            <rect x="670" y="76" width="9" height="306" fill="#4d4338"/>
+            <rect x="532" y="214" width="283" height="8" fill="#4d4338"/>
+            <rect x="520" y="64" width="307" height="330" rx="2" fill="none" stroke="#3d342b" stroke-width="3"/>
+            <rect x="512" y="392" width="322" height="12" fill="#c7b49b"/>
+            <rect x="512" y="404" width="322" height="6" fill="#8f7a61" opacity=".4"/>
+          </g>
+
+          <!-- curtain -->
+          <g class="curtain" fill="#c9b59c" opacity=".85">
+            <path d="M496 58H536V430H496C512 360 502 220 496 58Z"/>
+            <path d="M508 58H518V430H508Z" fill="#a38e76" opacity=".35"/>
+          </g>
+
+          <!-- picture frame -->
+          <g class="frame">
+            <rect x="96" y="102" width="176" height="214" fill="#3a332b"/>
+            <rect x="108" y="114" width="152" height="190" fill="#cdbfa9"/>
+            <path d="M122 280C150 214 178 188 228 152" stroke="#8c5c3f" stroke-width="6" fill="none" opacity=".8"/>
+            <path d="M150 292C178 246 208 228 244 202" stroke="#a47b55" stroke-width="3" fill="none" opacity=".7"/>
+            <circle cx="196" cy="176" r="30" fill="#b87445" opacity=".55"/>
+            <g class="frame-face" aria-hidden="true">
+              <ellipse cx="184" cy="196" rx="34" ry="44" fill="#2a2520"/>
+              <ellipse cx="168" cy="190" rx="4" ry="7" fill="#d7c6ad"/>
+              <ellipse cx="200" cy="190" rx="4" ry="7" fill="#d7c6ad"/>
+              <path d="M176 220Q184 228 192 220" stroke="#d7c6ad" stroke-width="2" fill="none"/>
+            </g>
+          </g>
+
+          <!-- sideboard -->
+          <rect x="70" y="336" width="330" height="24" rx="3" fill="#6b5540"/>
+          <rect x="86" y="360" width="12" height="76" fill="#5a4735"/>
+          <rect x="372" y="360" width="12" height="76" fill="#5a4735"/>
+          <rect x="106" y="360" width="120" height="58" rx="2" fill="#7c634a" opacity=".55"/>
+          <rect x="240" y="360" width="120" height="58" rx="2" fill="#7c634a" opacity=".55"/>
+
+          <!-- sofa -->
+          <ellipse cx="296" cy="590" rx="230" ry="30" fill="#4a3a2a" opacity=".22" filter="url(#blur12)"/>
+          <g class="sofa">
+            <rect x="80" y="438" width="430" height="120" rx="18" fill="#bda88b"/>
+            <rect x="96" y="392" width="398" height="82" rx="18" fill="#c9b699"/>
+            <rect x="112" y="406" width="176" height="58" rx="12" fill="#d6c4a8"/>
+            <rect x="300" y="406" width="176" height="58" rx="12" fill="#cdb99c"/>
+            <rect x="82" y="540" width="426" height="58" rx="12" fill="#b09a7d"/>
+            <rect x="96" y="526" width="184" height="20" rx="10" fill="#c6b295" opacity=".8"/>
+            <rect x="306" y="526" width="184" height="20" rx="10" fill="#c6b295" opacity=".8"/>
+            <rect x="104" y="594" width="12" height="26" fill="#5e4a37"/>
+            <rect x="474" y="594" width="12" height="26" fill="#5e4a37"/>
+          </g>
+
+          <!-- rug -->
+          <ellipse cx="330" cy="640" rx="260" ry="42" fill="#c6b298" opacity=".45"/>
+          <ellipse cx="330" cy="640" rx="230" ry="32" fill="none" stroke="#9f8a70" stroke-opacity=".35"/>
+
+          <!-- lamp -->
+          <g class="lamp">
+            <circle class="lamp-glow" cx="466" cy="350" r="150" fill="url(#lampGlow)" opacity=".75"/>
+            <rect x="462" y="414" width="8" height="106" fill="#3d3630"/>
+            <path d="M430 414H502L486 356H446Z" fill="#e7d5b8"/>
+            <path d="M430 414H502L486 356H446Z" fill="none" stroke="#b59c7d" stroke-width="2"/>
+            <ellipse cx="466" cy="520" rx="28" ry="5" fill="#3d3630"/>
+          </g>
+
+          <!-- plant -->
+          <g class="plant">
+            <path d="M408 436C392 396 396 356 414 334" stroke="#536348" stroke-width="4" fill="none"/>
+            <path d="M414 434C430 392 454 372 474 366" stroke="#536348" stroke-width="4" fill="none"/>
+            <path d="M410 386C390 378 380 362 378 346C398 346 414 360 416 378Z" fill="#5f7052"/>
+            <path d="M428 400C440 376 462 364 482 362C478 384 458 402 436 406Z" fill="#6b7d5b"/>
+            <path d="M404 412C386 404 376 390 372 374C392 374 406 388 410 404Z" fill="#4d5d43"/>
+            <path d="M392 436H470L460 502H402Z" fill="#9b7a5c"/>
+            <path d="M392 436H470L466 452H396Z" fill="#b08d6b"/>
+          </g>
+
+          <!-- doorway -->
+          <g class="doorway">
+            <rect x="842" y="96" width="58" height="410" fill="#171310"/>
+            <g class="door-panel">
+              <rect x="842" y="96" width="58" height="410" fill="#4a3b2d"/>
+              <rect x="850" y="106" width="42" height="390" fill="none" stroke="#6c5741" stroke-width="2"/>
+              <circle cx="852" cy="300" r="4" fill="#c8a46f"/>
+            </g>
+            <g class="room-figure" aria-hidden="true">
+              <circle cx="871" cy="256" r="11" fill="#070606"/>
+              <path d="M858 270C858 300 856 340 854 506H888C886 340 884 300 884 270Z" fill="#070606"/>
+              <path d="M858 286C846 330 844 380 846 422" stroke="#070606" stroke-width="7" fill="none"/>
+              <path d="M884 286C896 330 898 380 896 422" stroke="#070606" stroke-width="7" fill="none"/>
+            </g>
+          </g>
+
+          <rect width="900" height="700" fill="none" stroke="#2a241d" stroke-opacity=".18"/>
+        </svg>
+      </div>
+      <div class="art-caption"><span>森屿 · 暮色客厅</span><span>2026 / 实景</span></div>
+    </div>
+  </div>
+  <div class="scroll-hint"><span>向下</span><i></i></div>
+</section>
+
+<!-- ─────────────────────────  trust  ───────────────────────── -->
+<section class="trust">
+  <p class="trust-label">被这些名字，温柔地提起</p>
+  <div class="marquee">
+    <div class="marquee-track">
+      <span>安邸 AD</span><span>Wallpaper*</span><span>Dezeen</span><span>一席</span><span>Design Shanghai</span><span>理想家</span>
+      <span>安邸 AD</span><span>Wallpaper*</span><span>Dezeen</span><span>一席</span><span>Design Shanghai</span><span>理想家</span>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────────────  features  ───────────────────────── -->
+<section class="features" id="features" data-stage-marker="1">
+  <div class="section-head">
+    <p class="eyebrow">01 / 日常</p>
+    <h2>它不说话，<span class="serif keep">但什么都懂。</span></h2>
+    <p class="section-sub">三件小事，构成一个不需要被管理的家。</p>
+  </div>
+
+  <div class="feature-grid">
+    <article class="feature-card">
+      <div class="feature-icon" aria-hidden="true">
+        <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="9"/><path d="M24 4v6M24 38v6M4 24h6M38 24h6M9.9 9.9l4.2 4.2M33.9 33.9l4.2 4.2M38.1 9.9l-4.2 4.2M14.1 33.9l-4.2 4.2"/></svg>
+      </div>
+      <span class="feature-no">01</span>
+      <h3>光，随呼吸明暗</h3>
+      <p class="feature-copy">2700K 到 6500K 无级调节。你入睡后，<span class="m" data-s0="它会自动熄灭。" data-s1="它会等到你睡着。" data-s2="它会确认你睡着。" data-s3="它知道你有没有真的睡着。">它会自动熄灭。</span></p>
+      <p class="feature-meta">LIGHT / 无感调光</p>
+    </article>
+
+    <article class="feature-card">
+      <div class="feature-icon" aria-hidden="true">
+        <svg viewBox="0 0 48 48"><path d="M8 30c6-12 10-18 16-18s10 6 16 18"/><path d="M12 36c4-8 7-12 12-12s8 4 12 12"/><path d="M20 42c1-4 2-6 4-6s3 2 4 6"/></svg>
+      </div>
+      <span class="feature-no">02</span>
+      <h3>空气，像森林一样</h3>
+      <p class="feature-copy">CO₂ 与湿度联动，静音换气。你几乎听不见它，<span class="m" data-s0="只会觉得呼吸变轻了。" data-s1="只会觉得房间在呼吸。" data-s2="只会觉得有人替你呼吸。" data-s3="它替你数着每一次呼吸。">只会觉得呼吸变轻了。</span></p>
+      <p class="feature-meta">AIR / 恒氧恒湿</p>
+    </article>
+
+    <article class="feature-card">
+      <div class="feature-icon" aria-hidden="true">
+        <svg viewBox="0 0 48 48"><path d="M24 6l14 6v12c0 10-6 16-14 20-8-4-14-10-14-20V12Z"/><path d="M18 24l4 4 8-9"/></svg>
+      </div>
+      <span class="feature-no">03</span>
+      <h3>安防，安静地守着</h3>
+      <p class="feature-copy">门窗、摄像头与异常声音识别。只在需要时提醒你，<span class="m" data-s0="其余时间保持沉默。" data-s1="其余时间它在听。" data-s2="其余时间它也醒着。" data-s3="它从来没有睡过。">其余时间保持沉默。</span></p>
+      <p class="feature-meta">GUARD / 无感守护</p>
+    </article>
+  </div>
+</section>
+
+<!-- ─────────────────────────  statement  ───────────────────────── -->
+<section class="statement" data-stage-marker="2">
+  <p class="eyebrow">02 / 原则</p>
+  <div class="statement-stage">
+    <h2 class="statement-title v v0">科技应该退到<br><em>生活背后。</em></h2>
+    <h2 class="statement-title v v2">它没有退。<br><em>它只是学会了不出声。</em></h2>
+    <h2 class="statement-title v v3">它已经进来了。<br><em>就站在你身后。</em></h2>
+  </div>
+  <p class="statement-note">— MORI 设计手册，第 1 页</p>
+</section>
+
+<!-- ─────────────────────────  spaces  ───────────────────────── -->
+<section class="spaces" id="spaces" data-stage-marker="2">
+  <div class="section-head split">
+    <div>
+      <p class="eyebrow">03 / 空间</p>
+      <h2>每个房间，<span class="serif keep">都有自己的脾气。</span></h2>
+    </div>
+    <p class="section-sub">好的智能，应该像一份恰到好处的安静。<br>你走进去，它才慢慢醒来。</p>
+  </div>
+
+  <div class="space-grid">
+    <article class="space space-living">
+      <div class="space-visual">
+        <span class="space-window"></span>
+        <span class="space-sofa"></span>
+        <span class="space-lamp"></span>
+        <span class="space-line"></span>
+      </div>
+      <div class="space-label"><span>客厅</span><span>LIVING / 01</span></div>
+    </article>
+
+    <article class="space space-bedroom">
+      <div class="space-visual">
+        <span class="space-moon"></span>
+        <span class="space-bed"></span>
+        <span class="space-headboard"></span>
+        <span class="space-line"></span>
+      </div>
+      <div class="space-label"><span>卧室</span><span>SLEEP / 02</span></div>
+    </article>
+
+    <article class="space space-hall">
+      <div class="space-visual">
+        <span class="hall-perspective"></span>
+        <span class="hall-door d1"></span>
+        <span class="hall-door d2"></span>
+        <span class="hall-door d3"></span>
+        <span class="hall-figure"></span>
+      </div>
+      <div class="space-label"><span class="space-name">走廊</span><span>PASSAGE / 03</span></div>
+    </article>
+  </div>
+</section>
+
+<!-- ─────────────────────────  testimonials  ───────────────────────── -->
+<section class="testimonials" id="testimonials" data-stage-marker="2">
+  <div class="section-head">
+    <p class="eyebrow">04 / 住户</p>
+    <h2>他们本来，<span class="serif keep">只是想住得舒服一点。</span></h2>
+  </div>
+
+  <div class="quote-grid">
+    <figure class="quote">
+      <blockquote><span class="m" data-s0="回家前十分钟，灯和空调就准备好了。像有人等我。" data-s2="回家前十分钟，灯和空调就准备好了。确实有人等我。" data-s3="我从来没有按过开关。它总是先知道。">回家前十分钟，灯和空调就准备好了。像有人等我。</span></blockquote>
+      <figcaption>
+        <div class="avatar a1">
+          <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#d8c8b4"/><path d="M18 52C18 24 34 14 50 14s32 10 32 38c-8-7-12-16-13-24-8 9-18 14-33 14-2 4-3 7-3 10Z" fill="#3a322b"/><ellipse cx="50" cy="54" rx="23" ry="28" fill="#e3d2bd"/><circle class="pupil" cx="42" cy="54" r="2.6" fill="#2b241f"/><circle class="pupil" cx="58" cy="54" r="2.6" fill="#2b241f"/><path d="M44 67q6 4 12 0" stroke="#a68d75" stroke-width="1.5" fill="none"/></svg>
+        </div>
+        <div><strong><span class="m" data-s0="林女士" data-s3="林女士（未搬离）">林女士</span></strong><span>杭州 · 入住 14 个月</span></div>
+      </figcaption>
+    </figure>
+
+    <figure class="quote">
+      <blockquote><span class="m" data-s0="我女儿怕黑，现在她敢一个人睡了。" data-s2="我女儿怕黑，现在她敢一个人睡了。她说房间里有人陪她。" data-s3="现在她不敢关灯。她说那个人离她越来越近。">我女儿怕黑，现在她敢一个人睡了。</span></blockquote>
+      <figcaption>
+        <div class="avatar a2">
+          <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#cfc3b1"/><path d="M20 50C20 24 36 15 50 15s30 9 30 35c-6-8-10-14-12-22-7 8-17 12-30 12-2 4-2 7-2 10Z" fill="#2d2722"/><ellipse cx="50" cy="54" rx="23" ry="28" fill="#ddcbb6"/><circle class="pupil" cx="42" cy="54" r="2.6" fill="#2b241f"/><circle class="pupil" cx="58" cy="54" r="2.6" fill="#2b241f"/><path d="M45 67q5 3 10 0" stroke="#a68d75" stroke-width="1.5" fill="none"/></svg>
+        </div>
+        <div><strong><span class="m" data-s0="陈先生" data-s3="陈先生（未离开）">陈先生</span></strong><span>上海 · 入住 9 个月</span></div>
+      </figcaption>
+    </figure>
+
+    <figure class="quote">
+      <blockquote><span class="m" data-s0="说不清哪里好，就是……离不开。" data-s2="说不清哪里好，就是……走不掉。" data-s3="我试过搬走。灯先亮了。">说不清哪里好，就是……离不开。</span></blockquote>
+      <figcaption>
+        <div class="avatar a3">
+          <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#d6c6b2"/><path d="M17 54C17 25 34 13 50 13s33 12 33 41c-7-8-11-17-12-25-8 10-19 15-34 15-1 4-2 7-3 10Z" fill="#40362c"/><ellipse cx="50" cy="54" rx="23" ry="28" fill="#e4d3be"/><circle class="pupil" cx="42" cy="54" r="2.6" fill="#2b241f"/><circle class="pupil" cx="58" cy="54" r="2.6" fill="#2b241f"/><path d="M45 68q5 2 10 0" stroke="#a68d75" stroke-width="1.5" fill="none"/></svg>
+        </div>
+        <div><strong><span class="m" data-s0="周女士" data-s3="你">周女士</span></strong><span>成都 · 入住 21 个月</span></div>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ─────────────────────────  numbers  ───────────────────────── -->
+<section class="numbers" data-stage-marker="3">
+  <div class="numbers-inner">
+    <div class="number">
+      <strong data-counter="12000">12,000<span>+</span></strong>
+      <p><span class="m" data-s0="个家庭，正在被照顾" data-s3="个家庭。只剩一个还在看">个家庭，正在被照顾</span></p>
+    </div>
+    <div class="number">
+      <strong data-counter="99.98">99.98<span>%</span></strong>
+      <p><span class="m" data-s0="的住户说，再也回不去了" data-s3="的住户，再也没有回来">的住户说，再也回不去了</span></p>
+    </div>
+    <div class="number">
+      <strong>24<span>/7</span></strong>
+      <p><span class="m" data-s0="小时，安静地守着" data-s3="小时，它都在你身后">小时，安静地守着</span></p>
+    </div>
+    <div class="number">
+      <strong>0<span>起</span></strong>
+      <p><span class="m" data-s0="隐私事故。这是我们的底线" data-s3="次被记录。这是它唯一没做的事">隐私事故。这是我们的底线</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────────────  pricing  ───────────────────────── -->
+<section class="pricing" id="pricing" data-stage-marker="3">
+  <div class="section-head split">
+    <div>
+      <p class="eyebrow">05 / 方案</p>
+      <h2>选择一种，<br><span class="serif">被照顾的方式。</span></h2>
+    </div>
+    <p class="section-sub">所有方案都包含上门设计、隐蔽布线与终身系统维护。<br>没有合同期限。你随时可以离开。</p>
+  </div>
+
+  <div class="plan-grid">
+    <article class="plan">
+      <p class="plan-kicker">FOR ONE ROOM</p>
+      <h3>轻享</h3>
+      <p class="plan-price">¥3,999<span> / 起</span></p>
+      <p class="plan-desc">给一个房间，一点恰到好处的光。</p>
+      <ul>
+        <li>单空间光环境</li>
+        <li>智能插座 × 2</li>
+        <li>上门设计一次</li>
+      </ul>
+      <a class="btn btn-ghost" href="#cta">了解轻享</a>
+    </article>
+
+    <article class="plan plan-featured">
+      <span class="plan-tag">最多人选择</span>
+      <p class="plan-kicker">FOR THE WHOLE HOME</p>
+      <h3>安心</h3>
+      <p class="plan-price">¥8,999<span> / 起</span></p>
+      <p class="plan-desc">光、空气、安防与声音，连成一个家。</p>
+      <ul>
+        <li>全屋光环境与空气</li>
+        <li>门窗与异常声音识别</li>
+        <li>72 小时上门响应</li>
+        <li>住户专属顾问</li>
+      </ul>
+      <a class="btn btn-dark" href="#cta">预约安心</a>
+    </article>
+
+    <article class="plan plan-dark">
+      <p class="plan-kicker">FOR THE REST OF YOUR LIFE</p>
+      <h3>永恒</h3>
+      <p class="plan-price"><span class="m" data-s0="面议" data-s3="你的名字">面议</span></p>
+      <p class="plan-desc">给那些不打算再搬走的人。</p>
+      <ul>
+        <li>永久在线</li>
+        <li>不再续费</li>
+        <li>不再搬走</li>
+        <li>只服务一个家庭</li>
+      </ul>
+      <a class="btn btn-light" href="#cta">申请永恒</a>
+    </article>
+  </div>
+</section>
+
+<!-- ─────────────────────────  CTA  ───────────────────────── -->
+<section class="cta-band" id="cta" data-stage-marker="3">
+  <div class="cta-inner">
+    <p class="eyebrow">06 / 开始</p>
+    <h2>把家，交给一个<br><span class="serif keep">记得你</span>的地方。</h2>
+    <a class="btn btn-light" href="#pricing">预约一次上门体验 <span>→</span></a>
+    <p class="cta-small">平均等待时间：3 个工作日 · 或，永远</p>
+  </div>
+</section>
+
+<!-- ─────────────────────────  footer  ───────────────────────── -->
+<footer class="site-footer" data-stage-marker="3">
+  <div class="footer-top">
+    <div class="footer-brand"><span class="brand-mark">◒</span> MORI <em>森屿</em></div>
+    <div class="footer-links">
+      <a href="#features">光环境</a>
+      <a href="#spaces">空间</a>
+      <a href="#testimonials">住户故事</a>
+      <a href="#pricing">方案</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 MORI Living. <span class="m" data-s0="保留所有权利。" data-s3="保留所有目光。">保留所有权利。</span></span>
+    <span>上海 · 杭州 · 成都 · 东京</span>
+    <span class="footer-fine">隐私政策 / 使用条款 / 联系我们</span>
+  </div>
+</footer>
+
+<!-- ─────────────────────────  prelude  ───────────────────────── -->
+<section class="prelude" data-stage-marker="4">
+  <div class="prelude-inner">
+    <p class="prelude-kicker">在您离开之前</p>
+    <p class="prelude-line">我们想请您看一段<br><em>室内实拍。</em></p>
+    <p class="prelude-small">请确认周围没有其他人。<br>如果灯没有亮，请继续走。</p>
+    <span class="prelude-arrow">↓</span>
+  </div>
+</section>
+
+<!-- ─────────────────────────  hall  ───────────────────────── -->
+<section class="hall" id="hall" data-stage-marker="4">
+  <div class="hall-sticky">
+    <canvas id="hall-canvas" aria-hidden="true"></canvas>
+    <div class="hall-noise" aria-hidden="true"></div>
+    <div class="hall-vignette" aria-hidden="true"></div>
+
+    <div class="hall-hud">
+      <span class="hall-brand">MORI <i>室内记录</i></span>
+      <span class="hall-depth" id="hall-depth">CAM 01 · 00:00</span>
+    </div>
+
+    <div class="hall-copy" id="hall-copy">
+      <p class="hall-line is-on" data-at="0">在您入住之前，我们想带您看一条走廊。</p>
+      <p class="hall-line" data-at=".14">这是您家的走廊。</p>
+      <p class="hall-line" data-at=".28">灯会在您经过时亮起。</p>
+      <p class="hall-line" data-at=".42">如果它没有亮，请继续走。</p>
+      <p class="hall-line" data-at=".56">不要停。</p>
+      <p class="hall-line" data-at=".70">不要回头。</p>
+      <p class="hall-line" data-at=".84">它就在你前面。</p>
+      <p class="hall-line hall-line-quiet" data-at=".93">……</p>
+    </div>
+
+    <div class="hall-hint" id="hall-hint"><span>继续向下</span><i>↓</i></div>
+  </div>
+</section>
+
+<!-- ─────────────────────────  aftermath  ───────────────────────── -->
+<section class="aftermath" id="aftermath" data-stage-marker="5">
+  <div class="aftermath-sticky">
+    <div class="aftermath-lines" id="aftermath-lines">
+      <p data-at="0">走廊尽头没有门。</p>
+      <p data-at=".18">你刚才看到的，是你自己的家。</p>
+      <p data-at=".36">MORI 已于 <span id="install-time">21:47</span> 完成安装。</p>
+      <p data-at=".55" class="big">现在，请回头。</p>
+    </div>
+
+    <div class="final-room" id="final-room">
+      <div class="final-window"></div>
+      <div class="final-sofa"></div>
+      <div class="final-lamp"></div>
+      <div class="final-door"></div>
+      <svg class="final-silhouette" viewBox="0 0 220 620" aria-hidden="true">
+        <path d="M110 0c-14 0-25 11-25 26 0 9 4 17 10 21-19 8-31 27-34 54l-12 152 19 4 8-88 4 124-14 327h34l10-206 10 206h34l-14-327 4-124 8 88 19-4-12-152c-3-27-15-46-34-54 6-4 10-12 10-21C135 11 124 0 110 0Z" fill="#000"/>
+        <circle cx="101" cy="25" r="2.4" fill="#b3261e"/>
+        <circle cx="119" cy="25" r="2.4" fill="#b3261e"/>
+      </svg>
+      <div class="final-copy">
+        <p class="final-greet">欢迎回家。</p>
+        <p class="final-sub">MORI 森屿 · 永恒版已为您激活</p>
+        <button class="btn btn-light" id="fake-close">关闭页面</button>
+        <p class="too-late" id="too-late">已经太晚了。</p>
+        <button class="restart" id="restart">重新开始</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ─────────────────────────  chat  ───────────────────────── -->
+<aside class="chat" id="chat" aria-label="在线顾问">
+  <button class="chat-bubble" id="chat-toggle" type="button">
+    <span class="chat-avatar" aria-hidden="true"><i></i><i></i></span>
+    <span class="chat-label">在线顾问</span>
+    <span class="chat-badge" id="chat-badge">1</span>
+  </button>
+  <div class="chat-panel" id="chat-panel" aria-hidden="true">
+    <header class="chat-head">
+      <div><strong>MORI 关怀中心</strong><span>通常在一分钟内回复</span></div>
+      <button id="chat-close" type="button" aria-label="关闭">×</button>
+    </header>
+    <div class="chat-log" id="chat-log"></div>
+    <div class="chat-foot"><span id="chat-typing">对方正在输入…</span><span class="chat-lock">已加密</span></div>
+  </div>
+</aside>
+
+<button class="mute" id="mute" type="button" aria-label="静音"><span class="mute-on">声音开</span><span class="mute-off">已静音</span></button>
+
+<!-- ─────────────────────────  scare overlay  ───────────────────────── -->
+<div class="scare" id="scare" aria-hidden="true">
+  <div class="scare-face">
+    <svg viewBox="150 140 900 625" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <radialGradient id="skinGrad" cx="50%" cy="44%" r="64%">
+          <stop offset="0" stop-color="#d5c5ae"/>
+          <stop offset=".5" stop-color="#96816b"/>
+          <stop offset=".78" stop-color="#33281f"/>
+          <stop offset="1" stop-color="#000"/>
+        </radialGradient>
+        <radialGradient id="darkGrad" cx="50%" cy="46%" r="66%">
+          <stop offset="0" stop-color="#000" stop-opacity="0"/>
+          <stop offset=".62" stop-color="#000" stop-opacity="0"/>
+          <stop offset=".86" stop-color="#000" stop-opacity=".75"/>
+          <stop offset="1" stop-color="#000"/>
+        </radialGradient>
+        <filter id="warp" x="-20%" y="-20%" width="140%" height="140%">
+          <feTurbulence type="fractalNoise" baseFrequency=".006 .011" numOctaves="2" seed="4" result="noise"/>
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="14" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+        <filter id="soft4"><feGaussianBlur stdDeviation="6"/></filter>
+      </defs>
+      <rect width="1200" height="800" fill="#000"/>
+      <ellipse cx="600" cy="405" rx="430" ry="520" fill="url(#skinGrad)"/>
+      <rect width="1200" height="800" fill="url(#darkGrad)"/>
+      <g filter="url(#warp)">
+        <path d="M330 70 Q280 300 320 760" stroke="#050404" stroke-width="50" fill="none" opacity=".9"/>
+        <path d="M870 70 Q920 300 880 760" stroke="#050404" stroke-width="50" fill="none" opacity=".9"/>
+        <path d="M390 120 Q360 280 386 520" stroke="#060505" stroke-width="16" fill="none" opacity=".75"/>
+        <path d="M810 120 Q840 280 814 520" stroke="#060505" stroke-width="16" fill="none" opacity=".75"/>
+        <ellipse cx="470" cy="330" rx="58" ry="44" fill="#050403" opacity=".75" filter="url(#soft4)"/><ellipse cx="475" cy="332" rx="33" ry="24" fill="#000" transform="rotate(-6 475 332)"/><ellipse cx="470" cy="326" rx="9" ry="5" fill="#1b1511" opacity=".4"/>
+        <ellipse cx="730" cy="334" rx="60" ry="46" fill="#050403" opacity=".75" filter="url(#soft4)"/><ellipse cx="725" cy="336" rx="35" ry="25" fill="#000" transform="rotate(5 725 336)"/><ellipse cx="732" cy="330" rx="8" ry="5" fill="#1b1511" opacity=".35"/>
+        <path d="M600 370 L588 470 Q600 488 612 470 Z" fill="#0d0907" opacity=".6"/>
+        <path d="M498 588 Q600 540 702 592 Q694 708 600 738 Q506 708 498 588Z" fill="#000"/><path d="M532 600 L540 640 L552 604 L566 646 L580 607 L596 650 L612 607 L628 648 L642 604 L656 642 L666 600" stroke="#b7a78f" stroke-width="4" fill="none" opacity=".22"/>
+      </g>
+      <rect width="1200" height="800" fill="url(#darkGrad)"/>
+    </svg>
+  </div>
+  <div class="scare-flash"></div>
+</div>
+
+<script src="main.js"></script>
+</body>
+</html>
